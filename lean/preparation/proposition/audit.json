@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "区间包含首尾 j=1 与 j=k。k≥2 保证所取最大值的集合非空，x=0 或 1 时无可用素数。",
+      "clause": "prime-divisors-of-block",
+      "conclusion": "L(n,k)≤x 当且仅当每个 n+j 都有素因子 p≤x。正向取最小素因子，反向用最小性。",
+      "definitions": "Er76d 印刷页 25 定义 p(m) 为最小素因子。页 26 用 L(n,k) 表示这些因子的最大值。",
+      "dependencies": "只用大于 1 的自然数有素因子、最小素因子的性质和有限非空集合最大值。",
+      "hypotheses": "n≥1 且 j≥1，故 n+j≥2，最小素因子存在。Lean 以 Nat.Prime、p≤x 和整除限制见证。",
+      "nonvacuity": "任取 k≥2，取 n=1、x=k+1，每个 1+j≥2 均有不超过自身的素因子。",
+      "quantifiers": "固定 k≥2 和正整数 n。对从 1 到 k 的每个整数 j，允许分别选一个素数 p。",
+      "scope_and_credit": "原定义见 Er76d 印刷页 25 及页 26 式（3）之前。冻结稿英文第 16–17 行、中文第 45–46 行。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "x<2 时 M_x 是空积 1，F_x 为空。在模 M_x 的任一有效类里，总能平移到正代表元。",
+      "clause": "positive-density-and-witness",
+      "conclusion": "若合格同余类有 r 个，自然密度为 r/M_x，因此正密度恰好等价于存在一个 n≥1 的见证。",
+      "definitions": "设 F_x={n≥1:L(n,k)≤x}，M_x 为不超过 x 的素数之积。F_x 由模 M_x 的完全同余类给出。",
+      "dependencies": "只用整除的周期性和自然密度的定义。固定上游 929.lean 第 37–50 行以 HasPosDensity 定义 S。",
+      "hypotheses": "每项 p∣n+j 在 n 加减 M_x 后保持，只在正整数域统计。若不限 n≥1，初始点 0 不影响密度。",
+      "nonvacuity": "给定一个见证 n，n+tM_x 对所有自然数 t 都可行。这一个类已经贡献至少 1/M_x 的密度。",
+      "quantifiers": "对每个固定 k≥2 和自然数阈值 x 考察正整数 n。阈值固定期间，各 j 的同余判据同时生效。",
+      "scope_and_credit": "冻结稿英文第 20 行、中文第 49 行解释了正密度与存在量词的替换。原刊式（3）给出精确层的密度语境。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "在两个连续素数之间，允许使用的素数集合相同。即使允许实数阈值，最小可行阈值仍是这个素数。",
+      "clause": "minimum-is-critical-prime",
+      "conclusion": "F_x 的自然密度是 p_ℓ≤x 的各层密度之和，故阈值首次可行于 p_{ℓ_*(k)}，这就是 S(k)。",
+      "definitions": "F_x 是 L(n,k)=p_ℓ 且 p_ℓ≤x 的有限不交并。各精确层的密度是 α(k,ℓ)。",
+      "dependencies": "用有限个周期集的差或并仍周期、有限不交并的密度可加，以及素数的严格递增编号。",
+      "hypotheses": "当 ℓ>1，精确层是 F_{p_ℓ} 与 F_{p_{ℓ-1}} 的差。ℓ=1 时以前一层 F_1=∅ 处理。",
+      "nonvacuity": "n=1 给出可行 x=k+1，再由正密度与有限不交分层，至少有一个 α(k,ℓ)>0。",
+      "quantifiers": "固定 k≥2。精确层的序号 ℓ 从 1 起。临界序号 ℓ_*(k) 取 α(k,ℓ)>0 的最小 ℓ。",
+      "scope_and_credit": "临界序号直接见原刊印刷页 26 式（3）后的段落。阈值记法也见 Erdős Problems 第 929 题题面。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "冻结目标仅在 k≥K≥2 检验。k=0 时块条件空真，集合仍非空，与命题作用域一致。",
+      "clause": "nonempty-set-for-sinf",
+      "conclusion": "候选集合非空，所以 S(k) 是可达的最小阈值，并有 2≤S(k)≤k+1 对 k≥2 成立。",
+      "definitions": "Lean 的 sInf 取满足存在见证条件的自然数集合的下确界。对非空自然数集合，它等于最小元。",
+      "dependencies": "由自然数良序得到最小元，素因子存在给出集合非空。上游 929.lean 第 104–109 行也登记同一平凡上界。",
+      "hypotheses": "每个 j 满足 1≤j≤k，于是 2≤1+j≤k+1。其任一素因子都不超过 k+1。",
+      "nonvacuity": "明确的共同见证为 (x,n)=(k+1,1)。例如 k=2 时得到块 2,3 和可用阈值 3。",
+      "quantifiers": "对每个相关自然数 k，集合元素 x 是自然数。固定 x=k+1 后同一个 n=1 适用于全部 j。",
+      "scope_and_credit": "冻结稿英文第 20 行、中文第 49 行明确给出 n=1。这个见证验证阈值定义并提供上界。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k≥2 排除零底数。在 ε=1 或更大时，左侧至多为 1，而见证定义给出 S(k)≥2。",
+      "clause": "eventual-real-power",
+      "conclusion": "结论方向为 k^(1−ε)≤S(k)。固定上游 929.lean 第 88–90 行用 atTop 表达同一最终性。",
+      "definitions": "Lean 将 k 和 S k 强制转换为实数，再以 Real.rpow 表示实指数 1−ε 的幂。",
+      "dependencies": "自然数 atTop 的最终性等价于存在截点后全称成立。任意原截点都能替换为其与 2 的最大值。",
+      "hypotheses": "冻结稿中 k、K 为整数，且 K≥2、k≥K。这部分整数域与代码的自然数域相同。",
+      "nonvacuity": "每个有限 K 仍留下无穷多个 k。若命题为假，则有固定 ε>0 与任意晚的 k 使 S(k)<k^(1−ε)。",
+      "quantifiers": "先任取实数 ε>0，再选可依赖 ε 的自然数 K≥2，最后要求每个自然数 k≥K 满足结论。",
+      "scope_and_credit": "冻结稿英文第 5–6 行、中文第 38–39 行对应确定的近一次幂子问。固定上游此声明以 sorry 标记。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k≥2 令对数分母与幂均有定义。由于 ε−δ>0，k^(ε−δ)/log(k+1)→∞，足以恢复原刊严格不等号。",
+      "clause": "strict-index-and-cutoff-equivalence",
+      "conclusion": "正向用 p_ℓ≥ℓ。逆向由素数定理得 π(S(k))≥c S(k)/log S(k)≥c k^(1−δ)/log(k+1)>k^(1−ε) 最终成立。",
+      "definitions": "由 S(k)=p_{ℓ_*(k)}，素数计数函数 π 满足 π(S(k))=ℓ_*(k)。原刊的 p_ℓ 从 2 起。",
+      "dependencies": "使用 S(k)≤k+1、π(x)∼x/log x 和正幂压倒对数。等价性涉及对全部正误差的最终量词。",
+      "hypotheses": "逆向给定 ε>0 后取 δ=min(ε/2,1/2)，则 0<δ<ε 且 δ<1。阈值下界给出 S(k)≥k^(1−δ)→∞。",
+      "nonvacuity": "可行阈值与临界序号均对每个 k≥2 存在。改变误差并增大截点后仍对全部足够大的 k 生效。",
+      "quantifiers": "原文的 α(k,ℓ)>0⇒ℓ>k^(1−ε) 对所有 ℓ 等价于只检验最小 ℓ_*。每个 ε>0 有自己的截点。",
+      "scope_and_credit": "原句见 Er76d 印刷页 26 式（3）后 “Probably in fact”。宽泛估计缺少精度规格，上游第 68–75 行的 Θ 是形式化者的约定。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e662421cbc36a7a43245cd35faeeb40c9760b2990c985c30143196010a8a12ea",
+  "repository": "lean4human/L4H-20261214-214233-B29F-ErdosConsecutiveIntegerPrimeCutoffLowerBound",
+  "reviewer_operation": "site-review--4qyGGFGo8sIQt427ZjmAELPArbLH2TFpLeaMZgnlfI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Er76d 印刷页 26 式（3）之后定义了所需的精确层并询问最小正密度序号。“Probably in fact” 在 Rosser 的全误差、足够大 k 的语境中给出严格近一次幂下界。固定 k 时，原文对所有正密度序号的条件与对最小序号的条件等价。模素数积的周期与非空见证把 S(k) 定位到该序号的素数。正向用 p_ℓ≥ℓ，逆向用 δ=min(ε/2,1/2)、S(k)≤k+1 与素数定理恢复严格界。冻结命题及其否定完整回答该猜想。E929 的一般估计依然缺输出精度。固定上游 929.lean 第 68–75 行给出的 Θ 精度是该形式化的约定，故本次审核范围以原刊定量子问为准。",
+  "source_digest": "6ce311eec95da8d04ceba2d28f593bb3f43098721308abb8e42e52fc5fefa01b",
+  "target_id": "proposition"
+}

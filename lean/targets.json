@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "7c2116063fac964ec53ee7483669366f9da4048d43f867e4c11e920e077f1835",
-      "source": {
-        "revision": "2182383fb0c4ed94d8a93e487aedf39f2f207000",
-        "path": "README.md",
-        "sha256": "6ce311eec95da8d04ceba2d28f593bb3f43098721308abb8e42e52fc5fefa01b",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Proceedings p. 26, equation (3) and the paragraph beginning “It is again a simple exercise” through the next Rankin sentence.",
-        "prior_credit": "Erdős credits Rosser with a lower bound for the prime index with exponent approaching one half. Iwaniec, OpenAI and Rahil Banthia give further partial lower bounds for the cutoff through upper bounds on Jacobsthal-type covering lengths."
-      },
       "reading": {
         "en": {
           "statement": "Is it true that for every real $\\varepsilon>0$ there is an integer $K\\ge 2$ such that for every integer $k\\ge K$ the cutoff satisfies\n$$S(k)\\ge k^{1-\\varepsilon}.$$\n\nErdős stated the conjecture for the index, asking whether $\\ell_*(k)>k^{1-\\varepsilon}$ eventually for each $\\varepsilon>0$. The two statements are equivalent by the prime number theorem and the freedom to use a smaller positive $\\varepsilon$.",
@@ -35,7 +23,43 @@
           "title": "Erdős 关于连续整数素因子阈值的近一次幂下界猜想",
           "value": "该命题刻画覆盖一段连续整数的全部位置所需的素数阈值。它判定每个素数只取一个同余类时，所能覆盖的最长区间是否至多按阈值的任意大于一次的幂增长。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "x=0 或 1 对任何 k≥2 均无素因子见证，周期取空素数积 1。截断到 k≥2 不改变最终性，正底数允许零与负的指数。",
+        "correspondence": {
+          "conclusion": "冻结稿第 5–8、38–41 行与 Target.lean 第 8–10 行要求 S(k)≥k^(1−ε) 最终成立。验证原命题或其否定即可回答近一次幂子问。",
+          "correspondence": "按模所有可用素数之积的周期性消去密度，再由有限精确层求和得 S(k)=p_{ℓ_*}。借素数定理及缩小 ε，在阈值与序号的最终下界之间双向转换。",
+          "definitions": "印刷页 25 的最小素因子 p(m)，页 26 式（3）前的 L(n,k)=max_{1≤j≤k}p(n+j)，及式（3）和后文的 α(k,ℓ)、临界序号。冻结稿英文第 16–20 行与中文第 45–49 行给出相同定义。",
+          "hypotheses": "ε 是实数且严格为正。k、K 为至少为 2 的整数，k≥K。n 是正整数，j 从 1 到 k，素数 p 的选择随 j 变化。",
+          "reviewer": "site-review--4qyGGFGo8sIQt427ZjmAELPArbLH2TFpLeaMZgnlfI",
+          "scope": "仅覆盖式（3）之后的定量猜想。一般估计问法仍缺指定输出和精度。固定上游声明 erdos_929.parts.ii 对应定量子问，parts.i 额外选用 Θ 精度。",
+          "source_statement": "Er76d 印刷页 26（PDF 第 2 页）式（3）后 “Probably in fact” 一句。按紧接的 Rosser 表述继承每个 ε>0 与足够大 k 的语境，α(k,ℓ)>0 蕴含 ℓ>k^(1−ε)。"
+        },
+        "dependencies": "数学对应只用整除周期性、最小素因子、有限密度可加、自然数良序和素数定理。覆盖长度解读另用中国剩余定理。Lean 以文本方式核读 import Mathlib 下的声明。",
+        "domains": "x、k、K、n、j、p 均为自然数，明确限制 K≥2、k≥K、n≥1、1≤j≤k。序号从 1 起，指数及最终比较在实数中。",
+        "evidence": {
+          "audit_sha256": "1c1a776066f6692fec8e50bc0387a7ffa5aee35663bd95d1981a9bf0fa0f9c22",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e662421cbc36a7a43245cd35faeeb40c9760b2990c985c30143196010a8a12ea"
+        },
+        "nonvacuity": "任取 k≥2，用 x=k+1、n=1 见证候选集合非空。自然数良序给出最小元，周期性使该阈值下的正密度确实存在。",
+        "preparer": "site-publication-2182383fb0c4ed94d8a93e487aedf39f2f207000",
+        "reviewer": "site-review--4qyGGFGo8sIQt427ZjmAELPArbLH2TFpLeaMZgnlfI",
+        "source_sha256": "6ce311eec95da8d04ceba2d28f593bb3f43098721308abb8e42e52fc5fefa01b",
+        "target_digest": "7c2116063fac964ec53ee7483669366f9da4048d43f867e4c11e920e077f1835"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Proceedings p. 26, equation (3) and the paragraph beginning “It is again a simple exercise” through the next Rankin sentence.",
+        "path": "README.md",
+        "prior_credit": "Erdős credits Rosser with a lower bound for the prime index with exponent approaching one half. Iwaniec, OpenAI and Rahil Banthia give further partial lower bounds for the cutoff through upper bounds on Jacobsthal-type covering lengths.",
+        "revision": "2182383fb0c4ed94d8a93e487aedf39f2f207000",
+        "sha256": "6ce311eec95da8d04ceba2d28f593bb3f43098721308abb8e42e52fc5fefa01b"
+      },
+      "state": "ready",
+      "target_digest": "7c2116063fac964ec53ee7483669366f9da4048d43f867e4c11e920e077f1835"
     }
   }
 }
